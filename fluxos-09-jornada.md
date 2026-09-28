@@ -26,10 +26,10 @@ flowchart LR
 ```
 
 `/links` não aparece como nó porque não é um sítio para onde se navega: é o
-fragmento que o [fluxo 07](07-htmx-dashboard.md) pede por HTMX para substituir
+fragmento que o [fluxo 07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard) pede por HTMX para substituir
 a lista dentro de `/dashboard`.
 
 As rotas de cada nó estão detalhadas no fluxo correspondente: o ciclo de sessão
-em [01](01-autenticacao.md), a criação em [02](02-criar-link.md), a edição e
-remoção em [05](05-editar-excluir.md), e os fragmentos do dashboard em
-[07](07-htmx-dashboard.md).
+em [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao), a criação em [02](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-02-criar-link), a edição e
+remoção em [05](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-05-editar-excluir), e os fragmentos do dashboard em
+[07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard).

@@ -37,7 +37,7 @@ return $this->expires_at !== null && $this->expires_at->isPast();
 
 Devolve `true` só quando há prazo **e** o prazo passou. Um link sem prazo nunca está
 expirado — que é a diferença entre «não expira» e «já expirou». O mesmo raciocínio
-está em [`LinkDTO`](03-dtos.md#appdtoslinkdto).
+está em [`LinkDTO`](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-03-dtos#appdtoslinkdto).
 
 ### `user()`
 
@@ -74,9 +74,9 @@ não declara nenhum.
 > **O Breeze não está instalado.** Não está no `composer.json`, nem no `composer.lock`,
 > nem no `vendor/`, e não há `routes/auth.php` — logo, também não há `/register` nem
 > `/login`. O que o `User` é hoje é o esqueleto do framework. O
-> [fluxo 01](../fluxos/01-autenticacao.md) descreve a autenticação como foi pensada,
+> [fluxo 01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) descreve a autenticação como foi pensada,
 > não como está.
 
-Ver também: [Serviços](02-services.md) · [DTOs](03-dtos.md)
+Ver também: [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services) · [DTOs](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-03-dtos)
 
-[Voltar ao índice](00-visao-geral.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)

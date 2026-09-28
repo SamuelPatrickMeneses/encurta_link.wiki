@@ -64,7 +64,7 @@ A listagem é **apenas do utilizador autenticado**: `WHERE user_id = ?`. Um link
 anónimo, com `user_id` nulo, não aparece na lista de ninguém.
 
 A hipótese contrária está descartada por uma consequência directa: o
-[fluxo 05](05-editar-excluir.md) verifica a posse antes de editar e excluir, pelo
+[fluxo 05](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-05-editar-excluir) verifica a posse antes de editar e excluir, pelo
 que uma listagem global mostraria ao utilizador cards que ele não pode tocar, e o
 clique seguinte devolveria 403.
 

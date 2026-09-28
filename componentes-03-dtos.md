@@ -57,6 +57,6 @@ acrescenta é a leitura ao MySQL, depois da inserção.
 Idêntico ao do modelo, e pela mesma razão: nulos não estão expirados. É o que permite
 a `findBySlug()` tratar os dois tipos com o mesmo código, sem repetir a regra.
 
-Ver também: [Modelos](01-models.md) · [Serviços](02-services.md)
+Ver também: [Modelos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-01-models) · [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services)
 
-[Voltar ao índice](00-visao-geral.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)

@@ -142,7 +142,7 @@ há prefixo nenhum — o servidor não sabe nada do cliente. Passar só `link:` 
 função escrever `link:abc` enquanto o PHP, ao ler, procura
 `encurta-link-database-link:abc`: o acerto de cache nunca acontecia, e o bug só se
 manifestava em produção, porque o prefixo nunca está vazio. Ver
-[`LinkService::cachePrefixCompleto()`](02-services.md).
+[`LinkService::cachePrefixCompleto()`](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services).
 
 ## O que entra no `STREAM`
 
@@ -189,6 +189,6 @@ actualizar o `LinkService`: fixa as posições por nome e falha se a ordem mudar
 integração carrega a biblioteca com `FUNCTION LOAD REPLACE` a partir de
 `base_path('docker/redis/encurtador.lua')`, e portanto não depende do contentor.
 
-Ver também: [Serviços](02-services.md) · [DTOs](03-dtos.md)
+Ver também: [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services) · [DTOs](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-03-dtos)
 
-[Voltar ao índice](00-visao-geral.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)

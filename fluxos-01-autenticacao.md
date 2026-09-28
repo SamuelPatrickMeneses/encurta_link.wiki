@@ -68,4 +68,4 @@ Os quatro primeiros vêm do Breeze. `POST /logout` é `POST` e não `GET` porque
 
 O `guest` nas quatro primeiras é o que impede um utilizador autenticado de voltar ao formulário de login: o Breeze redirecciona-o para `/dashboard` em vez de o mostrar. E `auth` em `/logout` é o inverso — sem sessão não há nada para destruir, e o pedido é rejeitado.
 
-Depois do login e do cadastro, o destino é `/dashboard`, que é a página descrita no [fluxo 07](07-htmx-dashboard.md): o `/dashboard` devolve a página e é `/links` que devolve o fragmento que o HTMX substitui dentro dela.
+Depois do login e do cadastro, o destino é `/dashboard`, que é a página descrita no [fluxo 07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard): o `/dashboard` devolve a página e é `/links` que devolve o fragmento que o HTMX substitui dentro dela.

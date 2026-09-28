@@ -5,7 +5,7 @@ não existe. Uma página por tipo, e o critério é estreito de propósito: **o 
 numa página existe e pode-se ler no código**. Nada aqui descreve o que está por
 escrever.
 
-O desenho do que ainda não foi implementado está nos [fluxos](../fluxos/00-visao-geral.md),
+O desenho do que ainda não foi implementado está nos [fluxos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-00-visao-geral),
 e as decisões que o sustentam em `docs/decisoes.md`. Estas páginas não duplicam nem
 um nem outro.
 
@@ -13,11 +13,11 @@ um nem outro.
 
 | Componente | Onde está | Página |
 |---|---|---|
-| Modelos | `app/Models/` | [Modelos](01-models.md) |
-| Serviços | `app/Services/` | [Serviços](02-services.md) |
-| DTOs | `app/DTOs/` | [DTOs](03-dtos.md) |
-| Excepções | `app/Exceptions/` | [Excepções](04-exceptions.md) |
-| Redis Function | `docker/redis/` | [Redis Function](05-redis-function.md) |
+| Modelos | `app/Models/` | [Modelos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-01-models) |
+| Serviços | `app/Services/` | [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services) |
+| DTOs | `app/DTOs/` | [DTOs](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-03-dtos) |
+| Excepções | `app/Exceptions/` | [Excepções](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-04-exceptions) |
+| Redis Function | `docker/redis/` | [Redis Function](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-05-redis-function) |
 
 ## O que não tem página, e porquê
 
@@ -30,12 +30,12 @@ isso a lista está aqui em vez de o leitor a descobrir por ausência.
 | Providers | `app/Providers/AppServiceProvider.php` | Também por tocar: `register()` e `boot()` vazios. |
 | Rotas | `routes/web.php`, `routes/console.php` | Só a rota de boas-vindas e o comando `inspire`, ambos do esqueleto. |
 | Vistas | `resources/views/welcome.blade.php` | A vista do esqueleto. |
-| Jobs | Não | Não existe `app/Jobs/`. O `RegisterClick` está descrito no [fluxo 04](../fluxos/04-registrar-clique.md). |
+| Jobs | Não | Não existe `app/Jobs/`. O `RegisterClick` está descrito no [fluxo 04](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-04-registrar-clique). |
 | Políticas | Não | Não existe `app/Policies/`. A verificação de posse é a lacuna registada em `docs/decisoes.md`. |
 | Pedidos (`*Request`) | Não | Não existe `app/Http/Requests/`. A convenção está decidida em `docs/decisoes.md` e ainda não há nenhuma classe. |
 | Comandos (`*Command`) | Não | Não existe nenhum. A convenção está decidida, nenhuma classe a segue. |
 | Middleware | Não | `app/Http/` só tem `Controllers/`, e o `withMiddleware()` de `bootstrap/app.php` está vazio. |
-| Autenticação | Não | O Breeze não está instalado: não há `routes/auth.php`, nem views de login. Ver [Modelos](01-models.md). |
+| Autenticação | Não | O Breeze não está instalado: não há `routes/auth.php`, nem views de login. Ver [Modelos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-01-models). |
 
 Uma página por componente que não existe seria uma página de intenções, e é para
 isso que os fluxos servem.
@@ -47,4 +47,4 @@ isso que os fluxos servem.
   diz quais — sem as repetir.
 - O comportamento entre componentes está nos fluxos, e a página diz qual fluxo.
 
-[Voltar ao índice](../Home.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki)

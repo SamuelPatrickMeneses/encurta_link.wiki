@@ -136,6 +136,6 @@ Não autoriza nada. Não há `LinkPolicy`, e `delete()` e `listForUser()` pressu
 quem chama já verificou a posse. A verificação está decidida em `docs/decisoes.md`;
 só não está escrita.
 
-Ver também: [Redis Function](05-redis-function.md) · [DTOs](03-dtos.md) · [Excepções](04-exceptions.md)
+Ver também: [Redis Function](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-05-redis-function) · [DTOs](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-03-dtos) · [Excepções](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-04-exceptions)
 
-[Voltar ao índice](00-visao-geral.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)

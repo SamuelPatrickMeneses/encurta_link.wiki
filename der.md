@@ -52,7 +52,7 @@ erDiagram
 - `users.email` é único e identifica o usuário para autenticação.
 - `password_reset_tokens` não possui foreign key para `users`; o vínculo é feito por `email`, conforme a migration do Laravel Breeze. A relação no diagrama é apenas ilustrativa.
 - `links.user_id` pode ser nulo para preservar o destino de links criados antes da remoção de um usuário. Quando preenchido, referencia `users.id`.
-- `links.slug` usa collation `utf8mb4_0900_as_cs`, e não a collation por omissão, para que o índice único distinga maiúsculas de minúsculas. Ver [O formato do slug](dicionario-de-dados.md#o-formato-do-slug).
+- `links.slug` usa collation `utf8mb4_0900_as_cs`, e não a collation por omissão, para que o índice único distinga maiúsculas de minúsculas. Ver [O formato do slug](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/dicionario-de-dados#o-formato-do-slug).
 - `clicks.link_id` referencia `links.id` com remoção em cascata.
 - Não existe entidade `sessions`: `SESSION_DRIVER=file` armazena as sessões em `storage/framework/sessions/`.
 

@@ -51,13 +51,13 @@ Só o `LinkService`:
 
 Não há um controller, não há uma rota, não há um handler. A excepção chega ao topo da
 pilha e sai como erro 500. O que um `GET /r/{slug}` devolva hoje — 404, 410, ou
-qualquer coisa — está descrito no [fluxo 03](../fluxos/03-redirecionamento.md), mas
+qualquer coisa — está descrito no [fluxo 03](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-03-redirecionamento), mas
 não está escrito em código.
 
 Isto é a lacuna mais visível do projecto: as excepções existem, são específicas, e
 são exactamente as que o redireccionamento precisa. Falta só o sítio onde se decide
 o que cada uma quer dizer em HTTP.
 
-Ver também: [Serviços](02-services.md) · [Visão geral](00-visao-geral.md)
+Ver também: [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services) · [Visão geral](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)
 
-[Voltar ao índice](00-visao-geral.md)
+[Voltar ao índice](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)

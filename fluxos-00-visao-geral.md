@@ -45,5 +45,5 @@ partilhado não deve ver um formulário de login antes de perceber de que se tra
 e quem já entrou não deve ver a landing.
 
 Daqui partem as duas saídas — `/login` e `/register`, detailed no
-[fluxo 01](01-autenticacao.md) — e o acesso directo ao redireccionamento em
-`/r/{slug}`, detailed no [fluxo 03](03-redirecionamento.md).
+[fluxo 01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) — e o acesso directo ao redireccionamento em
+`/r/{slug}`, detailed no [fluxo 03](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-03-redirecionamento).
