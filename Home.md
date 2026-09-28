@@ -23,10 +23,15 @@ Uma página por tipo de componente, e só para o que existe em código. A [visã
 
 ## Diagramas de fluxo
 
+Estes diagramas descrevem o **comportamento pretendido**, não o que está construído.
+De um lado, o Redis, a função `gerar_slug`, o modelo e o serviço existem; do outro,
+nenhum controller, rota ou job existe. A [visão geral dos componentes](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral)
+diz o que há e o que não há.
+
 | # | Fluxo | Ficheiro |
 |---|---|---|
 | 00 | [Visão geral](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-00-visao-geral) | Navegação entre rotas públicas e autenticadas |
-| 01 | [Autenticação](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) | Cadastro, login e logout com Breeze |
+| 01 | [Autenticação](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) | Cadastro, login e logout |
 | 02 | [Criar link](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-02-criar-link) | Criação via formulário no dashboard |
 | 03 | [Redirecionamento](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-03-redirecionamento) | `GET /r/{slug}`, cache, expiração e 302 |
 | 04 | [Registar clique](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-04-registrar-clique) | Job assíncrono na fila Redis |

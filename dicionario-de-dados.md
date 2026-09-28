@@ -16,7 +16,7 @@ A sessão da aplicação usa o driver `file` e é armazenada em `storage/framewo
 
 ## `users`
 
-Armazena as contas autenticadas e os dados necessários ao Laravel Breeze.
+Armazena as contas autenticadas e os dados necessários ao esqueleto de autenticação do Laravel.
 
 | Coluna | Tipo | Nulo | Chave/índice | Descrição |
 |---|---|---|---|---|

@@ -1,11 +1,16 @@
 # 01 — Fluxo de Autenticação
 
+> **Não implementado.** Nenhuma das rotas desta página existe: não há
+> `routes/auth.php`, não há views de login, e o Breeze não está instalado. A página
+> descreve o comportamento pretendido. O que existe hoje está em
+> [Modelos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-01-models).
+
 ```mermaid
 sequenceDiagram
     autonumber
     actor U as Usuário
     participant B as Navegador
-    participant L as Laravel (Breeze)
+    participant L as Laravel
     participant DB as MySQL
 
     Note over U,DB: Cadastro
@@ -64,8 +69,8 @@ sequenceDiagram
 | `POST` | `/login` | `guest` | Valida as credenciais e inicia sessão |
 | `POST` | `/logout` | `auth` | Destrói a sessão e volta à landing |
 
-Os quatro primeiros vêm do Breeze. `POST /logout` é `POST` e não `GET` porque muda estado — um `GET` disparado por um `<img>` ou por um prefetch terminaria a sessão de quem só passou pelo link.
+As quatro primeiras são as que o Breeze gera, se vier a ser usado; `POST /logout` é `POST` e não `GET` porque muda estado — um `GET` disparado por um `<img>` ou por um prefetch terminaria a sessão de quem só passou pelo link.
 
-O `guest` nas quatro primeiras é o que impede um utilizador autenticado de voltar ao formulário de login: o Breeze redirecciona-o para `/dashboard` em vez de o mostrar. E `auth` em `/logout` é o inverso — sem sessão não há nada para destruir, e o pedido é rejeitado.
+O `guest` nas quatro primeiras é o que impede um utilizador autenticado de voltar ao formulário de login: o middleware redirecciona-o para `/dashboard` em vez de o mostrar. E `auth` em `/logout` é o inverso — sem sessão não há nada para destruir, e o pedido é rejeitado.
 
 Depois do login e do cadastro, o destino é `/dashboard`, que é a página descrita no [fluxo 07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard): o `/dashboard` devolve a página e é `/links` que devolve o fragmento que o HTMX substitui dentro dela.
