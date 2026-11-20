@@ -105,22 +105,22 @@ migração descrita abaixo.
 ## Migração do modelo anterior
 
 O repositório usava `master` e `temp`, com o trabalho inicial staged em `temp`.
-A migração local foi executada em 2026-11-20, nesta ordem:
+A migração foi concluída em 2026-11-20, nesta ordem:
 
-1. O trabalho inicial foi commitado em `temp`.
+1. O trabalho inicial foi commitado e a documentação foi publicada no wiki.
 2. `master` foi renomeado para `main`, que avançou por fast-forward até ao baseline.
 3. `develop` foi criado a partir de `main`.
 4. `temp` foi removido.
 5. Os gatilhos do CI passaram a `main`, `develop`, `release/**` e `hotfix/**`.
+6. `main` e `develop` foram publicados; `main` passou a ser o ramo padrão.
+7. `origin/master` e `origin/temp` foram removidos.
+8. `main` e `develop` foram protegidos: PR obrigatório, check
+   `Estilo, análise estática e testes` verde, sem force-push e sem remoção do ramo.
+   O administrador pode contornar a exigência de aprovação, porque o repositório
+   tem um único mantenedor.
 
-Continuam pendentes, por dependerem do remoto e do GitHub:
-
-1. Publicar `main` e `develop`.
-2. Definir `main` como ramo padrão e remover `origin/master` e `origin/temp`.
-3. Proteger `main` e `develop`: PR obrigatório, CI verde, sem force-push.
-
-Enquanto o remoto não for atualizado, `origin/master` e `origin/temp` continuam a
-existir e são o estado publicado.
+O estado publicado é, portanto, `main` e `develop`, ambos com o CI verde na
+primeira execução.
 
 ## O que não muda
 
