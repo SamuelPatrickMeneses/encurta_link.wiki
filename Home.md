@@ -4,6 +4,10 @@ Documentação técnica e de produto do EncurtaLink, um encurtador de links com 
 
 Este repositório é o [GitHub Wiki](https://github.com/SamuelPatrickMeneses/encurta_link/wiki) do projecto e está ligado ao repositório principal como submódulo em `docs/wiki`.
 
+## Processo
+
+- [GitFlow](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/gitflow) — ramos permanentes e temporários, releases, tags e a migração do modelo anterior.
+
 ## Modelo de dados
 
 - [DER](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/der) — diagrama entidade-relacionamento das quatro entidades de domínio.
