@@ -102,21 +102,25 @@ migração descrita abaixo.
 - PRs para `develop` não podem ser mesclados com CI vermelho.
 - PRs para `main` só saem de `release/*` ou `hotfix/*`.
 
-## Estado atual e migração
+## Migração do modelo anterior
 
-O repositório ainda está no modelo anterior: `master` e `temp`, com o trabalho
-inicial staged em `temp` e sem commit. Para adotar o GitFlow são necessários, nesta
-ordem:
+O repositório usava `master` e `temp`, com o trabalho inicial staged em `temp`.
+A migração local foi executada em 2026-11-20, nesta ordem:
 
-1. Commitar o trabalho atual em uma `feature/` a partir do baseline.
-2. Renomear `master` para `main` (local e remoto) e ajustar o ramo padrão no GitHub.
-3. Criar `develop` a partir de `main` já com o baseline commitado.
-4. Atualizar os gatilhos do CI para os ramos acima.
-5. Proteger `main` e `develop`: PR obrigatório, CI verde, sem force-push.
-6. Abandonar `temp` após o merge do trabalho atual em `develop`.
+1. O trabalho inicial foi commitado em `temp`.
+2. `master` foi renomeado para `main`, que avançou por fast-forward até ao baseline.
+3. `develop` foi criado a partir de `main`.
+4. `temp` foi removido.
+5. Os gatilhos do CI passaram a `main`, `develop`, `release/**` e `hotfix/**`.
 
-Esses passos alteram ramos e configuração do GitHub e exigem autorização explícita
-antes de serem executados.
+Continuam pendentes, por dependerem do remoto e do GitHub:
+
+1. Publicar `main` e `develop`.
+2. Definir `main` como ramo padrão e remover `origin/master` e `origin/temp`.
+3. Proteger `main` e `develop`: PR obrigatório, CI verde, sem force-push.
+
+Enquanto o remoto não for atualizado, `origin/master` e `origin/temp` continuam a
+existir e são o estado publicado.
 
 ## O que não muda
 
