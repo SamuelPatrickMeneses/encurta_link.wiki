@@ -41,8 +41,8 @@ Só o `LinkService`:
 
 | Excepção | Origem |
 |---|---|
-| `LinkExpired` | `findBySlug()`, tanto a partir da cache como a partir do MySQL |
-| `LinkNotFound::forSlug()` | `findBySlug()`, quando o MySQL não devolve a linha |
+| `LinkExpired` | `findBySlug()`, a partir da cache, do stream pendente ou do MySQL |
+| `LinkNotFound::forSlug()` | `findBySlug()`, quando a cache, o stream e o MySQL não resolvem |
 | `LinkNotFound::forId()` | `delete()`, quando o id não resolve |
 
 ## Quem as apanha

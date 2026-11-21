@@ -81,3 +81,4 @@ está por confirmar; ver o [fluxo 07](https://github.com/SamuelPatrickMeneses/en
 - O cache e as filas usam Redis; o MySQL guarda o modelo de domínio.
 - Slugs são gerados em base 62, limitados a `[0-9A-Za-z]{4,10}` e sensíveis à caixa. O underscore e o hífen não são gerados.
 - A criação de um link não escreve no MySQL: a Redis Function `gerar_slug` reserva o slug e regista o link num stream, e um consumidor projecta essa fila em `links`. Ver [Da fila para o MySQL](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/der#da-fila-para-o-mysql).
+- A leitura de `/r/{slug}` consulta a cache, depois as entradas pendentes do stream e, em último recurso, o MySQL. O consumidor remove do stream cada entrada confirmada.

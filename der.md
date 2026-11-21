@@ -77,7 +77,7 @@ chegam. É isso que mantém a fila no mesmo namespace do resto.
 | Chave lógica | Tipo | Escrita por | Finalidade |
 |---|---|---|---|
 | `encurtador:contador` | String | `gerar_slug`, com `INCR` | Sequência que origina os slugs |
-| `encurtador:fila` | Stream | `gerar_slug`, com `XADD` | Registo de cada link criado, à espera de persistência no MySQL |
+| `encurtador:fila` | Stream | `gerar_slug`, com `XADD`; consumidor, com `XACK`/`XDEL`/`XTRIM` | Registo de cada link criado enquanto aguarda persistência no MySQL |
 | `link:{slug}` | String | Laravel | Cache do destino, com TTL |
 
 O registo na fila tem três campos: `url` (o destino), `slug` (o identificador
@@ -102,11 +102,17 @@ O id que o Redis atribui a cada entrada serve de chave de deduplicação: um
 reenvio da mesma escrita carrega o mesmo slug, e o índice único resolve o
 duplicado. Uma lista simples (`RPUSH`/`BRPOP`) perderia o registo se o
 consumidor morresse depois de remover a entrada; um stream mantém a entrada
-pendente até ser confirmada com `XACK`.
+pendente até ser confirmada com `XACK`. Depois da confirmação, o consumidor
+remove a entrada com `XDEL` e usa `XTRIM` para limpar o histórico já confirmado.
+É isso que deixa no stream apenas o que ainda não pode ser lido no MySQL; sem
+essa limpeza, a leitura de emergência encontraria links antigos no stream e nunca
+chegaria à base de dados.
 
-O cache `link:{slug}` continua a ser escrito pelo Laravel, e não pela função.
-Escritas feitas em Lua não recebem o prefixo que o phpredis aplica, e uma chave
-criada fora do prefixo ficaria invisível a quem lê com prefixo.
+A cache `link:{slug}` é escrita pela função no momento da criação, com
+`{url, exp}`, e é reescrita pelo Laravel com `id` depois de uma leitura ao MySQL.
+A função recebe o prefixo completo em `ARGV`, porque escritas feitas em Lua não
+recebem o prefixo que o phpredis aplica; uma chave criada fora do prefixo ficaria
+invisível a quem lê com prefixo.
 
 ## Tabelas de infraestrutura
 

@@ -56,8 +56,11 @@ pedido, o que obriga o card a ser renderizado sem ele.
 
 A consequência para o utilizador é que o link existe e responde em `/r/{slug}`
 antes de estar em `links`. Como o dashboard lista a partir do MySQL, o card
-novo só aparece na lista depois de o consumidor correr. Enquanto o consumidor
-não existir, a criação é assíncrona apenas no papel.
+novo só aparece na lista depois de o consumidor correr. O consumidor confirma
+cada linha com `XACK` e remove a entrada com `XDEL`; o `XTRIM` limpa o histórico
+já confirmado, para o stream conservar apenas o que ainda não está na base de
+dados. Se a cache for evictada nesse intervalo, a leitura encontra a entrada
+pendente no stream antes de tentar o MySQL.
 
 ## Rotas deste fluxo
 

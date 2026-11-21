@@ -1,12 +1,13 @@
 # Serviços
 
-`app/Services/` tem um serviço. É a única classe da aplicação que toca no Redis e no
-MySQL ao mesmo tempo, e por isso a única que tem de saber a ordem certa de fazer as
-duas coisas.
+`app/Services/` tem três classes. `LinkService` é a fachada usada pelos
+controllers; `LinkStreamReader` resolve slugs nas entradas pendentes do stream; e
+`LinkStreamConsumer` projeta o stream no MySQL. Só o serviço e o consumidor tocam
+no Redis e no MySQL ao mesmo tempo.
 
 ## `App\Services\LinkService`
 
-`final`, sem interface, sem injecção: resolve as dependências pelas facades. Com um
+`final`, sem interface, com o `LinkStreamReader` injectado no construtor. Com um
 serviço só, uma interface seria um contrato a defender de nada.
 
 ### Constantes
@@ -25,7 +26,7 @@ serviço só, uma interface seria um contrato a defender de nada.
 |---|---|---|
 | `generate(string $originalUrl, ?int $userId = null, ?CarbonInterface $expiresAt = null): string` | `string` | Reserva um slug e põe o link na fila, numa chamada só. Devolve o slug. |
 | `listForUser(int $userId, ?string $search = null, int $perPage = 15): LengthAwarePaginator` | paginador de `Link` | Os links de um utilizador, dos mais recentes para os mais antigos, com busca por `slug`. |
-| `findBySlug(string $slug): Link\|LinkDTO` | entidade ou DTO | Resolve um slug: cache primeiro, MySQL em caso de falha. |
+| `findBySlug(string $slug): Link\|LinkDTO` | entidade ou DTO | Resolve um slug: cache, stream pendente e MySQL. |
 | `delete(int $linkId): void` | — | Apaga a cache e a linha. |
 | `forget(string $slug): void` | — | Invalida só a cache, sem tocar na linha. |
 
@@ -54,8 +55,14 @@ função que responde com um valor inesperado não pode passar por um slug.
 
 ### `findBySlug()`
 
-Cache primeiro, MySQL depois. E a cache é a fonte de verdade enquanto lá estiver:
-uma alteração ao MySQL não aparece até a chave cair, e quem a derruba é `forget()`.
+Cache primeiro, stream de pendentes depois, MySQL em último recurso. A cache é a
+fonte de verdade enquanto lá estiver: uma alteração ao MySQL não aparece até a
+chave cair, e quem a derruba é `forget()`.
+
+Se a cache falhar, o `LinkStreamReader` procura o slug nas entradas ainda não
+confirmadas do stream. Essa consulta devolve `LinkDTO`, porque a linha ainda pode
+não existir. Só quando nem a cache nem o stream resolvem é que a leitura vai ao
+MySQL.
 
 A entrada de cache é JSON com três chaves — `url`, `exp` e `id`:
 
@@ -130,7 +137,26 @@ legítimo para o `GET` de uma chave ausente. Sem esta tradução, uma falha do R
 passava por «acerto de cache» e o serviço devolvia um link inexistente. Uma falha do
 Redis é sempre uma excepção — degrada-se, não se disfarça.
 
-### O que este serviço não faz
+## `App\Services\LinkStreamReader`
+
+Procura um slug nas entradas do stream `encurtador:fila` e devolve um `LinkDTO`
+com `slug`, `url` e `expiresAt`. Usa o mesmo `LinkStreamEntry::fromFields()` do
+consumidor, para que a leitura e a projeção aceitem exactamente o mesmo formato.
+
+O stream é limpo pelo consumidor depois de cada confirmação (`XACK` + `XDEL`), e
+o histórico confirmado é removido com `XTRIM`. Por isso o reader só encontra
+links que ainda não foram projetados no MySQL. Se a entrada estiver expirada, o
+`LinkService` lança `LinkExpired` como faria para a cache ou para a base de dados.
+
+## `App\Services\LinkStreamConsumer`
+
+Lê o stream em lotes, projeta o lote no MySQL e confirma-o. A confirmação passou a
+ser `XACK` seguido de `XDEL`; o `XTRIM` remove o que já estava confirmado antes
+desta alteração e mantém apenas as entradas pendentes. Uma entrada inválida fica
+pendente e é registada em log; a recuperação de pendentes (`XAUTOCLAIM`) e a
+dead-letter continuam em aberto.
+
+### O que o `LinkService` não faz
 
 Não autoriza nada. Não há `LinkPolicy`, e `delete()` e `listForUser()` pressupõem que
 quem chama já verificou a posse. A verificação está decidida em `docs/decisoes.md`;

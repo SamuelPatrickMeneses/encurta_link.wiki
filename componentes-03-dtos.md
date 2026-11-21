@@ -1,7 +1,8 @@
 # DTOs
 
-`app/DTOs/` tem um objecto de transferência, e ele existe por uma razão muito
-específica.
+`app/DTOs/` tem dois objectos de transferência, e cada um existe por uma razão
+muito específica: um representa um link resolvido sem `id`; o outro representa
+uma entrada válida do stream.
 
 ## `App\DTOs\LinkDTO`
 
@@ -46,7 +47,8 @@ o dado**. Ela diz que a criação está em voo.
 
 - a cache traz `id` → `Link`, reidratado com `newFromBuilder()`
 - a cache traz o `{url, exp}` que a função escreveu e nada mais → `LinkDTO`
-- nada na cache → consulta ao MySQL, que devolve sempre `Link`
+- a cache falha e o stream tem uma entrada pendente → `LinkDTO` a partir do stream
+- nada na cache nem no stream → consulta ao MySQL, que devolve sempre `Link`
 
 Fora dessa janela o DTO não substitui a entidade. E `exists()` é verdadeiro no
 `Link` reidratado porque um `id` guardado na cache implica linha criada: quem o
@@ -56,6 +58,19 @@ acrescenta é a leitura ao MySQL, depois da inserção.
 
 Idêntico ao do modelo, e pela mesma razão: nulos não estão expirados. É o que permite
 a `findBySlug()` tratar os dois tipos com o mesmo código, sem repetir a regra.
+
+## `App\DTOs\LinkStreamEntry`
+
+Representa uma entrada já validada do stream `encurtador:fila`: `slug`, `url`,
+`userId` e `expiresAt`. `LinkStreamEntry::fromFields()` concentra as regras que
+antes estavam dentro do consumidor — formato do slug, URL não vazia, utilizador
+numérico e `exp` como timestamp — para a projeção e a leitura de emergência não
+divergirem.
+
+O campo `usuario` vazio do stream converte-se em `userId = null`; o `exp` ausente
+converte-se em `expiresAt = null`, que significa link permanente. Uma entrada
+inválida devolve `null` e é ignorada pelo leitor ou registada em log pelo
+consumidor.
 
 Ver também: [Modelos](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-01-models) · [Serviços](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-02-services)
 
