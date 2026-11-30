@@ -13,6 +13,10 @@ Este repositório é o [GitHub Wiki](https://github.com/SamuelPatrickMeneses/enc
 - [DER](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/der) — diagrama entidade-relacionamento das quatro entidades de domínio.
 - [Dicionário de dados](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/dicionario-de-dados) — campos, tipos, índices e regras.
 
+## Interface
+
+- [Telas e superfícies](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/telas) — conteúdo, interacções, dados e navegação de cada tela.
+
 ## Componentes
 
 Uma página por tipo de componente, e só para o que existe em código. A [visão geral](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/componentes-00-visao-geral) lista também o que ainda não tem página, e porquê — em vez de deixar o leitor descobrir por ausência.
@@ -60,6 +64,10 @@ reencaminha quem já tem sessão para `/dashboard`.
 | `POST` | `/register` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
 | `GET` | `/login` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
 | `POST` | `/login` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
+| `GET` | `/forgot-password` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
+| `POST` | `/forgot-password` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
+| `GET` | `/reset-password/{token}` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
+| `POST` | `/reset-password` | `guest` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
 | `POST` | `/logout` | `auth` | [01](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-01-autenticacao) |
 | `GET` | `/dashboard` | `auth` | [07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard) |
 | `GET` | `/links` | `auth` | [07](https://github.com/SamuelPatrickMeneses/encurta_link/wiki/fluxos-07-htmx-dashboard) |
