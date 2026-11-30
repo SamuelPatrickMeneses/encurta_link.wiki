@@ -8,11 +8,11 @@ flowchart TD
     D -- Não --> E[Fim]
     D -- Sim --> F[Para cada link]
 
-    F --> G["DEL Redis link:{slug}"]
+    F --> G["Tombstone ou DEL em link:{slug}"]
     G --> H{Política?}
 
     H -- "Manter histórico" --> I[Marcar como expirado<br/>ou deixar para 410]
-    H -- "Remover" --> J[DELETE links<br/>cascade em clicks]
+    H -- "Remover" --> J[Soft delete em links<br/>e remover entradas do stream]
 
     I --> K[Próximo link]
     J --> K

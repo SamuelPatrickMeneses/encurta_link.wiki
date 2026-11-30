@@ -2,6 +2,8 @@
 
 O redirecionamento é público. A resolução prioriza o cache Redis, consulta o stream de entradas ainda não confirmadas em caso de cache miss, recorre ao MySQL em último caso, diferencia links expirados de slugs inexistentes e despacha o registo do clique de forma assíncrona.
 
+Um link apagado deixa na cache um tombstone `{"deleted":true}`. Se a chave contiver esse marcador, a resolução termina em 404 sem consultar o stream nem o MySQL.
+
 ```mermaid
 sequenceDiagram
     autonumber

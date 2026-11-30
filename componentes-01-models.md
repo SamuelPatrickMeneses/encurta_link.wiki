@@ -14,6 +14,11 @@ O link encurtado. É o único modelo da aplicação com comportamento próprio.
 | `original_url` | `string` | O destino. A coluna chama-se `original_url`, não `url` |
 | `user_id` | `int\|null` | Nulo para um link anónimo |
 | `expires_at` | `CarbonImmutable\|null` | Nulo significa que o link não expira |
+| `deleted_at` | `CarbonImmutable\|null` | Soft delete; nulo significa ativo |
+
+O modelo usa `SoftDeletes`. `Link::query()->find()` e `listForUser()` ignoram as
+linhas apagadas; `Link::withTrashed()` continua a vê-las. O índice único de `slug`
+abrange a linha apagada, o que impede o consumidor do stream de a ressuscitar.
 
 ### `#[Fillable]`
 

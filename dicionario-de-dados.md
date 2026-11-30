@@ -50,6 +50,7 @@ Armazena os links encurtados e seus destinos.
 | `original_url` | TEXT | Não | — | URL de destino |
 | `user_id` | BIGINT UNSIGNED | Sim | IDX, FK | Autor do link; nulo para preservar o destino |
 | `expires_at` | TIMESTAMP | Sim | IDX | Data de expiração; nulo significa sem expiração |
+| `deleted_at` | TIMESTAMP | Sim | — | Soft delete; nulo significa ativo |
 | `created_at` | TIMESTAMP | Não | — | Data de criação |
 | `updated_at` | TIMESTAMP | Não | — | Data da última atualização |
 
@@ -58,7 +59,8 @@ Regras:
 - `slug` aceita apenas `[0-9A-Za-z]` — base 62 —, com 4 a 10 caracteres.
 - `slug` é sensível à caixa: `Ab3` e `ab3` são slugs distintos. Não há normalização para minúsculas.
 - O destino deve usar os esquemas `http` ou `https`.
-- A remoção de um link remove seus clicks em cascata.
+- A remoção faz soft delete (`deleted_at`) e remove os clicks em cascata.
+- O slug de uma linha soft-deleted continua no índice único, pelo que não pode ser reutilizado enquanto a linha existir.
 
 ### O formato do slug
 

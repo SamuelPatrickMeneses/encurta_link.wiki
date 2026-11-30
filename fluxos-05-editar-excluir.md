@@ -36,9 +36,27 @@ sequenceDiagram
     alt Não é dono
         L-->>B: 403
     else Dono
-        L->>R: DEL link:{slug}
-        L->>DB: DELETE links (cascade em clicks)
+        L->>R: SET link:{slug} = {"deleted":true} EX 86400
+        L->>R: XACK + XDEL das entradas do slug no stream
+        L->>DB: UPDATE links SET deleted_at (soft delete)
         L-->>B: 200 No Content
         B->>B: hx-swap="outerHTML" remove card
     end
 ```
+
+## Remoção garantida
+
+O tombstone `{"deleted":true}` é escrito antes de tudo. A partir daí, qualquer
+leitura desse slug recebe `LinkNotFound` sem consultar o stream nem o MySQL.
+As escritas normais de cache usam `SET NX`, pelo que uma leitura que tenha
+começado antes do tombstone não consegue repor o destino antigo.
+
+As entradas pendentes do stream são confirmadas e removidas com `XACK` + `XDEL`.
+O consumidor pode já ter um lote em memória; se inserir depois do `DELETE`, o
+índice único de `links.slug` encontra a linha soft-deleted e o `insertOrIgnore`
+não a ressuscita.
+
+Se a remoção do stream ou o `UPDATE` falharem, a cache é limpa com `forget()` e o
+erro propaga. O link continua na base de dados e a leitura seguinte repovoa a
+cache. As linhas soft-deleted ficam por apagar fisicamente; a purga é uma tarefa
+posterior.

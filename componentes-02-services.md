@@ -1,14 +1,16 @@
 # Serviços
 
-`app/Services/` tem três classes. `LinkService` é a fachada usada pelos
-controllers; `LinkStreamReader` resolve slugs nas entradas pendentes do stream; e
+`app/Services/` tem quatro classes. `LinkService` é a fachada usada pelos
+controllers; `LinkStreamReader` resolve slugs nas entradas pendentes do stream;
+`LinkStreamRemover` remove as entradas de um slug apagado; e
 `LinkStreamConsumer` projeta o stream no MySQL. Só o serviço e o consumidor tocam
 no Redis e no MySQL ao mesmo tempo.
 
 ## `App\Services\LinkService`
 
-`final`, sem interface, com o `LinkStreamReader` injectado no construtor. Com um
-serviço só, uma interface seria um contrato a defender de nada.
+`final`, sem interface, com o `LinkStreamReader` e o `LinkStreamRemover`
+injectados no construtor. Com um serviço só, uma interface seria um contrato a
+defender de nada.
 
 ### Constantes
 
@@ -27,7 +29,7 @@ serviço só, uma interface seria um contrato a defender de nada.
 | `generate(string $originalUrl, ?int $userId = null, ?CarbonInterface $expiresAt = null): string` | `string` | Reserva um slug e põe o link na fila, numa chamada só. Devolve o slug. |
 | `listForUser(int $userId, ?string $search = null, int $perPage = 15): LengthAwarePaginator` | paginador de `Link` | Os links de um utilizador, dos mais recentes para os mais antigos, com busca por `slug`. |
 | `findBySlug(string $slug): Link\|LinkDTO` | entidade ou DTO | Resolve um slug: cache, stream pendente e MySQL. |
-| `delete(int $linkId): void` | — | Apaga a cache e a linha. |
+| `delete(int $linkId): void` | — | Escreve o tombstone, remove as entradas do stream e faz soft delete da linha. |
 | `forget(string $slug): void` | — | Invalida só a cache, sem tocar na linha. |
 
 Quatro dos cinco cabem no nome. O que não cabe é `forget()` — e está lá por uma
@@ -113,6 +115,13 @@ intencionais:
 - a verificação em si é do `LinkPolicy`, no exterior — e o `LinkPolicy` ainda não
   existe
 
+Além disso, `delete()` garante a remoção nas três fontes: escreve o tombstone
+`{"deleted":true}` na cache, pede ao `LinkStreamRemover` para remover as entradas
+do slug e faz soft delete da linha. O tombstone é escrito primeiro; se o stream ou
+o `UPDATE` falharem, a cache é limpa com `forget()` e o erro propaga. As escritas
+normais de cache usam `SET NX`, para não sobrepor o tombstone de uma exclusão
+concorrente.
+
 `forget()` é o inverso: invalida a cache e não toca na linha. É o que a edição
 precisa, senão a alteração só aparece depois do TTL. Existe como método público
 para o formato da chave não deixar de viver dentro do serviço e passar a estar
@@ -144,9 +153,18 @@ com `slug`, `url` e `expiresAt`. Usa o mesmo `LinkStreamEntry::fromFields()` do
 consumidor, para que a leitura e a projeção aceitem exactamente o mesmo formato.
 
 O stream é limpo pelo consumidor depois de cada confirmação (`XACK` + `XDEL`), e
-o histórico confirmado é removido com `XTRIM`. Por isso o reader só encontra
-links que ainda não foram projetados no MySQL. Se a entrada estiver expirada, o
-`LinkService` lança `LinkExpired` como faria para a cache ou para a base de dados.
+o histórico confirmado é removido com `XTRIM`. O `LinkStreamRemover` faz a mesma
+limpeza quando um slug é apagado. Por isso o reader só encontra links que ainda
+não foram projetados no MySQL. Se a entrada estiver expirada, o `LinkService`
+lança `LinkExpired` como faria para a cache ou para a base de dados.
+
+## `App\Services\LinkStreamRemover`
+
+Percorre `encurtador:fila` à procura das entradas de um slug e remove-as com
+`XACK` + `XDEL`. O `XACK` vem primeiro para não deixar o id no PEL do consumer
+group; sem grupo, o `NOGROUP` é ignorado e o `XDEL` basta. O stream não tem
+índice por slug, por isso a operação é uma varredura — aceitável porque o stream
+só contém entradas ainda não confirmadas.
 
 ## `App\Services\LinkStreamConsumer`
 
